@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Sweet Princess 👑</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Georgia', serif;
+    background:black;
+    color:gold;
+    text-align:center;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(gold 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:sparkle 60s linear infinite;
+    opacity:0.1;
+}
+
+@keyframes sparkle{
+    from{transform:translate(0,0);}
+    to{transform:translate(-500px,-500px);}
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.5s ease;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+h1,h2,p{
+    text-shadow:0 0 20px gold;
+    max-width:800px;
+}
+
+button{
+    padding:15px 35px;
+    margin:15px;
+    border:2px solid gold;
+    background:black;
+    color:gold;
+    font-size:18px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:gold;
+    color:black;
+    transform:scale(1.1);
+}
+
+#countdown{
+    font-size:22px;
+    margin-top:20px;
+}
+
+.heart{
+    position:absolute;
+    color:gold;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>My Sweet Princess 👑</h1>
+    <p>Your luxury Valentine’s experience is loading...</p>
+    <div id="countdown"></div>
+    <button onclick="nextPage(2)">Enter ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h2>Our Day Begins 🎉</h2>
+    <p>
+    We start our special day together at<br><br>
+    ✨ Fourways Mall Entertainment ✨<br><br>
+    Laughing. Playing. Making unforgettable memories.
+    </p>
+    <button onclick="nextPage(3)">Continue ✨</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h2>The Evening 🍷</h2>
+    <p>
+    A romantic dinner reservation awaits us at<br><br>
+    Deppoi Zero – Rosebank.<br><br>
+    Just you and me in elegance.
+    </p>
+    <button onclick="openMaps()">View Dinner Location 📍</button>
+    <button onclick="nextPage(4)">Next 👀</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h2>Dress Code 👗🤵</h2>
+    <p>
+    This is a luxury date night.<br><br>
+    Wear your most elegant outfit.<br>
+    I want you glowing like royalty.
+    </p>
+    <button onclick="nextPage(5)">Final Question ❤️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <button onclick="yesClick()">YES ❤️</button>
+    <button onclick="moveNo(this)">No 🙈</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="page6">
+    <h1>I Love You My Sweet Princess ❤️</h1>
+    <p>
+    From the moment I met you, I knew my life would never be the same.<br>
+    You are my sun, my moon, and all my stars.<br>
+    Every laugh, every smile, every moment with you is a treasure.<br>
+    I promise to cherish you, protect you, and love you more deeply every single day.<br>
+    No matter where life takes us, you will always be my heart, my joy, and my forever Valentine. 💌
+    </p>
+    <button onclick="nextPage(1)">Replay 💖</button>
+</div>
+
+<script>
+/* PAGE TRANSITIONS */
+function nextPage(page){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+    const target=document.getElementById('page'+page);
+    target.classList.add('active');
+}
+
+/* MOVE NO BUTTON */
+function moveNo(btn){
+    btn.style.position='absolute';
+    btn.style.top=Math.random()*80+'%';
+    btn.style.left=Math.random()*80+'%';
+}
+
+/* YES CLICK */
+function yesClick(){
+    confetti();
+    nextPage(6);
+}
+
+/* CONFETTI */
+function confetti(){
+    for(let i=0;i<120;i++){
+        let heart=document.createElement('div');
+        heart.innerHTML="❤️";
+        heart.classList.add('heart');
+        heart.style.left=Math.random()*100+'%';
+        heart.style.fontSize=(Math.random()*25+20)+'px';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+
+/* COUNTDOWN */
+const countdown=document.getElementById("countdown");
+const valentinesDate=new Date("February 14, 2026 00:00:00").getTime();
+setInterval(function(){
+    const now=new Date().getTime();
+    const distance=valentinesDate-now;
+    const days=Math.floor(distance/(1000*60*60*24));
+    const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds=Math.floor((distance%(1000*60))/1000);
+    countdown.innerHTML="⏳ "+days+"d "+hours+"h "+minutes+"m "+seconds+"s until our special day";
+},1000);
+
+/* HIDDEN SECRET MESSAGE (25 TAPS ANYWHERE) */
+let tapCount=0;
+document.body.addEventListener("click",function(){
+    tapCount++;
+    if(tapCount===25){
+        alert("💌 Sweet Secret Message:\n\nMy love, you are my everything. Your smile lights up the darkest days, your laugh is my favorite song, and your heart is my home. Every moment with you is a blessing. I promise to always love you, cherish you, and make every day together unforgettable. You are my forever and always, my sweetest princess. ❤️");
+        tapCount=0;
+    }
+});
+
+/* GOOGLE MAPS */
+function openMaps(){
+    window.open("https://www.google.com/maps/search/?api=1&query=Deppoi+Zero+Rosebank","_blank");
+}
+
+/* ENTER KEY TO MOVE TO NEXT PAGE */
+document.addEventListener("keydown", function(event){
+    if(event.key==="Enter"){
+        const pages=document.querySelectorAll(".page");
+        let currentIndex=-1;
+        pages.forEach((p,i)=>{if(p.classList.contains("active")) currentIndex=i;});
+        if(currentIndex>=0){
+            if(currentIndex===pages.length-1){
+                // Last page -> loop to first page
+                nextPage(1);
+            } else {
+                nextPage(currentIndex+2);
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
